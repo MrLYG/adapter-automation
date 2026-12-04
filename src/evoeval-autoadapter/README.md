@@ -147,9 +147,9 @@ Links:
 
 - Original benchmark: https://github.com/evo-eval/evoeval (data: https://github.com/evo-eval/evoeval_release/releases/tag/v0.1.0)
 - Original-side fork: https://github.com/MrLYG/evoeval/tree/harbor-parity-v2
-- Adapter pull request: ADAPTER_PR_URL
-- Dataset pull request: DATASET_PR_URL
-- Parity results: PARITY_PR_URL
+- Adapter pull request: https://github.com/harbor-index/adapter-automation/pull/31
+- Dataset pull request: https://github.com/harbor-framework/harbor-datasets/pull/344
+- Parity results: https://huggingface.co/datasets/kendx/parity-experiments/discussions/6
 
 ## Notes & Caveats
 
