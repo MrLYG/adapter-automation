@@ -297,7 +297,7 @@ Links:
 
 - Original benchmark: https://github.com/centerforaisafety/hle (data: https://huggingface.co/datasets/cais/hle)
 - Original-side fork: https://github.com/MrLYG/hle/tree/25912aaa7ff39c72bc73b54b63794eca3ebc06d5
-- Adapter pull request: (this pull request)
+- Adapter pull request: https://github.com/harbor-index/adapter-automation/pull/29
 - Dataset pull request: https://github.com/harbor-framework/harbor-datasets/pull/341
 - Parity results: https://huggingface.co/datasets/kendx/parity-experiments/discussions/5
 
