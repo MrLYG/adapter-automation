@@ -14,11 +14,15 @@ If the published numbers come from the original's own loop (it builds prompts ov
 
 ## A standard agent, added to the original
 
-If the original only calls a model, or scores what the systems of other people produce (through a plug-in point or an answer file), it has no agent to copy. A standard agent then runs on both sides.
+If the original only calls a model, or scores what the systems of other people produce (through a plug-in point or an answer file), it has no agent to copy. A standard agent then runs on both sides. Guide Step 4 ("Agent implementation scenarios") says:
+
+> **Scenario 2: LLM-based, no compatible agents.** Fork the original benchmark, implement a Harbor-compatible agent there, and document it in the fork's README.
+
+"There" is the original's own code (`SKILL.md`, "Parity", Independence).
 
 1. Find where an answer enters the original: the function that calls the model, a plug-in class for systems or solvers, or the input file of the scorer. Search for provider, backend, handler, solver and model classes, also in folders that the paper links. If one of them already runs a command-line agent, start from it.
 2. Choose a Harbor built-in agent that is a program of its own and that can use the parity model through the gateway. Before you build more, send one request through it on each side. An agent can need an API form that the gateway does not have.
-3. Fork the original. In the fork, put the agent in place of the model's whole run on one item. If the original runs the model in a loop that steps tools, a service or a simulated user, that loop's environment becomes an interface in the sandbox on both sides. This interface has the same observations, actions and limits. The agent gets the text of `instruction.md`, runs in the image of the task, and leaves its answer in the task's form (a file, the state of the work folder or of a service). Give that answer to the original's steps after the reply, converted as in `SKILL.md` (Design). What a step still does on the answer stays. What only served a reply goes. The loader of the data and the pass rule stay as they are.
+3. Fork the original. Add the agent at the place of step 1, as one more backend or solver, in the way that the original adds its own. It takes the input that the original builds for its solver (the rendered prompt, plus the line that says where the answer goes), runs the agent, and gives back what the original's next step reads. The agent runs where the original runs its solver. If the original runs the model in a loop that steps tools, a service or a simulated user, the agent acts through that loop, and the Harbor task offers the same interface with the same observations, actions and limits. The original's runner, data loading, prompt building, answer handling and scorer stay as they are, except the steps that you convert as in `SKILL.md` (Design). Nothing from the adapter or from Harbor runs in the fork.
 4. If the original has no runner (only a scorer, or code on a data card), write a small runner from what is published. This runner writes the input file of the scorer.
 5. For 5 tasks, compare the text that the agent gets on the original side with `instruction.md`. The two texts must be equal.
 
