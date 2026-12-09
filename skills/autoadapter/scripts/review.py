@@ -181,6 +181,7 @@ def check(agent, model, effort):
     try:
         result = subprocess.run(
             ["codex", "exec", "--skip-git-repo-check", "--model", model, "Reply with the word OK."],
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             timeout=600,
@@ -216,6 +217,9 @@ def review(args, model):
         )
         if is_agent and kw.get("timeout"):
             kw["timeout"] = args.minutes * 60
+        if is_agent and "input" not in kw and kw.get("stdin") is None:
+            # `codex exec` reads a piped stdin to its end first; an open stdin would hold it forever.
+            kw["stdin"] = subprocess.DEVNULL
         result = run(*a, **kw)
         if is_agent:
             agent_calls.append(result)
