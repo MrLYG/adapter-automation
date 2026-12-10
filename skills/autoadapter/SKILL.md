@@ -244,7 +244,7 @@ The guide, `docs/adapters.mdx`, is the specification. Read it in full. Follow `s
    - each task has oracle reward 1 and gives `nop` the reward that matches the original's verdict for the start state, or its cause is in the README (`references/oracle.md`);
    - the verifier checks give the known verdicts, the same on both sides;
    - the review has no failures, except findings about upload, registration and pull requests;
-   - the parity ranges overlap for the main reported number, and each other `metrics` entry is recorded as matching or not matching.
+   - the parity ranges overlap for the main reported number, and each other `metrics` entry is recorded as matching or not matching. If they overlap only without the tasks where an original-side agent looked the item up (Parity), report both results with the counts.
 
 ### Verifier checks (after the oracle)
 
