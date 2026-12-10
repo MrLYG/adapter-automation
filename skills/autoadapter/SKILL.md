@@ -244,7 +244,7 @@ The guide, `docs/adapters.mdx`, is the specification. Read it in full. Follow `s
    - each task has oracle reward 1 and gives `nop` the reward that matches the original's verdict for the start state, or its cause is in the README (`references/oracle.md`);
    - the verifier checks give the known verdicts, the same on both sides;
    - the review has no failures, except findings about upload, registration and pull requests;
-   - the parity ranges overlap for the main reported number, and each other `metrics` entry is recorded as matching or not matching. If they overlap only without the tasks where an original-side agent looked the item up (Parity), report both results with the counts.
+   - the parity ranges overlap for the main reported number, and each other `metrics` entry is recorded as matching or not matching.
 
 ### Verifier checks (after the oracle)
 
@@ -267,7 +267,7 @@ Before a model run, drive a short exchange through the same public interface and
 
 Parity shows that the conversion keeps the task. The same agent solves the same task in two environments: in the original, where and as its authors run it, and in the Harbor task. So the two sides have the same task (the items, the prompt text, the pass rule) and the same agent (its code, version, model and options). The environment differs by design: where the agent runs, what it can reach there (files, the internet), and the machine that scores. That difference is what parity tests. Build and fix only what the conversion adds: the Harbor task, and the agent layer of the fork (Independence). Do not make the original's environment more like Harbor's. A gap that comes from the environment is a finding: write it in Notes & Caveats.
 
-Run the original side on a clean machine that holds only the original, its data and the agent, for example a new cloud sandbox from a plain base image. Install the original as its README says, and the agent as its docs say. What the agent can reach on that machine (the original's own files, such as a data cache with the references, and the internet) is part of the original's environment, not of the task. From the agent logs of each run, count the trials that looked the item up there, and write the counts in the notes of `parity_experiment.json` and in Notes & Caveats.
+Run the original side on a clean machine that holds only the original, its data and the agent, for example a new cloud sandbox from a plain base image. Install the original as its README says, and the agent as its docs say. What the agent can reach on that machine (the original's own files, such as a data cache with the references, and the internet) is part of the original's environment, not of the task.
 
 Guide step 4 tells you to ask the team for a parity plan. Do not ask. Use this plan:
 
