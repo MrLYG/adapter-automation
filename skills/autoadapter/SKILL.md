@@ -265,7 +265,7 @@ Before a model run, drive a short exchange through the same public interface and
 
 ## Parity (guide steps 4 and 5)
 
-Parity runs the same task with the same agent in the original and in the Harbor task, and compares the scores. If they agree, the conversion kept the task.
+Parity runs the same task with the same agent in the original and in the Harbor task, and compares the scores. Each side runs in its own environment: Harbor runs each task in its own sandbox, and the original side runs the original's own commands on one machine, as its authors run it. If the scores agree, the conversion kept the task.
 
 Guide step 4 tells you to ask the team for a parity plan. Do not ask. Use this plan:
 
