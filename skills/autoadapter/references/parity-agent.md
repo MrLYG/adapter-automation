@@ -26,4 +26,16 @@ If the original only calls a model, or scores what the systems of other people p
 4. If the original has no runner (only a scorer, or code on a data card), write a small runner from what is published. This runner writes the input file of the scorer.
 5. For 5 tasks, compare the text that the agent gets on the original side with `instruction.md`. The two texts must be equal.
 
-The fork then differs from the original in one layer. `added_agents` is `["None"]`, because the agent is a Harbor built-in.
+The fork then differs from the original in one layer. `added_agents` is `["None"]`, because the agent is a Harbor built-in. Its shape (names in angle brackets are the original's or the agent's):
+
+```
+<new file>: class AgentSolver(<the original's solver base class>)
+    <the method that the original's runner calls>(prompt, ...):
+        folder = a new empty temporary folder
+        run <the agent's command line> in folder, as a subprocess, with the prompt and the answer line,
+            the model endpoint and key, and the time limit
+        return the answer from folder, in the form that the runner's next step reads
+<the place where the original registers its solvers>: one more entry for AgentSolver
+README of the fork: install the agent as its docs say; run <the original's run command> with this solver,
+    then <the original's scoring command>
+```
