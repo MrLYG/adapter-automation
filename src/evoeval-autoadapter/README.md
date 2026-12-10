@@ -166,7 +166,7 @@ harbor run -c src/evoeval-autoadapter/run_evoeval-autoadapter_parity.yaml -n 16 
 
 Run 1 used 16 agents on the original side and 32 trials on Harbor. Runs 2–5 used 16 per run on each side, with two runs at a time on each side.
 
-Links: [original benchmark](https://github.com/evo-eval/evoeval) · [original-side fork](https://github.com/MrLYG/evoeval/tree/harbor-parity-v2) · adapter PR: LINK_ADAPTER_PR · dataset PR: LINK_DATASET_PR · parity results: LINK_PARITY_PR
+Links: [original benchmark](https://github.com/evo-eval/evoeval) · [original-side fork](https://github.com/MrLYG/evoeval/tree/harbor-parity-v2) · [adapter PR](https://github.com/harbor-index/adapter-automation/pull/39) · [dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/355) · [parity results](https://huggingface.co/datasets/kendx/parity-experiments/discussions/10)
 
 ## Notes & Caveats
 
