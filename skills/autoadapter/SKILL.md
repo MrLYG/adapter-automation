@@ -269,7 +269,7 @@ Parity runs the same task with the same agent in the original and in the Harbor 
 
 Guide step 4 tells you to ask the team for a parity plan. Do not ask. Use this plan:
 
-- Original side: the original as its authors run it, with the parity agent added as one more model at the original's own entry for running a model (`references/parity-agent.md`). The rest of the original stays as it is. Parity finds a difference only where the two sides do not share code, so no Harbor or adapter code runs there. Before the sanity check, list in `DECISIONS.md` the parts that the two sides share.
+- Original side: the original as its authors run it. Only the agent row below changes it: the parity model is set in the original's runner (Scenario 1) or in its own agent (Scenario 3), or the parity agent is added as one more model at the original's own entry for running a model (Scenario 2, `references/parity-agent.md`). The rest of the original stays as it is. Parity finds a difference only where the two sides do not share code, so no Harbor or adapter code runs there. Before the sanity check, list in `DECISIONS.md` the parts that the two sides share.
 - Model: the parity model from Step 0, on both sides. Do not use a different model. If it is a reasoning model, its reasoning tokens count toward `max_tokens`. A small `max_tokens` then gives empty answers.
 - Agent: parity runs the same agent code on both sides. This is the agent behind the original's published results, or a standard Harbor agent. Take the design row "Published results":
 
