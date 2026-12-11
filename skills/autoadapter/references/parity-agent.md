@@ -18,12 +18,24 @@ If the original only calls a model, or scores what the systems of other people p
 
 > **Scenario 2: LLM-based, no compatible agents.** Fork the original benchmark, implement a Harbor-compatible agent there, and document it in the fork's README.
 
-"There" is the original's own code (`SKILL.md`, "Parity", Independence).
+Do it the way a person adds one more model to the original:
 
-1. Find where an answer enters the original: the function that calls the model, a plug-in class for systems or solvers, or the input file of the scorer. Search for provider, backend, handler, solver and model classes, also in folders that the paper links. If one of them already runs a command-line agent, start from it.
+1. Find the original's entry for running a model on the benchmark: its run script, and the place where it picks a model or backend (a model registry, provider or solver classes, a plug-in point, or the input file of the scorer). If the original already runs a command-line agent there, start from it.
 2. Choose a Harbor built-in agent that is a program of its own and that can use the parity model through the gateway. Before you build more, send one request through it on each side. An agent can need an API form that the gateway does not have.
-3. Fork the original. Add the agent at the place of step 1, as one more backend or solver, in the way that the original adds its own. It takes the input that the original builds for its solver (the rendered prompt, plus the line that says where the answer goes), runs the agent, and gives back what the original's next step reads. The agent runs where the original runs its solver. If the original runs the model in a loop that steps tools, a service or a simulated user, the agent acts through that loop, and the Harbor task offers the same interface with the same observations, actions and limits. The original's runner, data loading, prompt building, answer handling and scorer stay as they are, except the steps that you convert as in `SKILL.md` (Design). Nothing from the adapter or from Harbor runs in the fork.
-4. If the original has no runner (only a scorer, or code on a data card), write a small runner from what is published. This runner writes the input file of the scorer.
-5. For 5 tasks, compare the text that the agent gets on the original side with `instruction.md`. The two texts must be equal.
+3. Fork the original and add the agent there as one more model, in the way that the original adds its own. For each item, the new model gives the agent's command line the prompt that the original builds (plus the line that says where the answer goes), runs it as a subprocess in a new empty folder, and returns the answer from that folder in the form that the original's next step reads. Register it where the original registers its models. If the original runs the model in a loop that steps tools, a service or a simulated user, the agent acts through that loop, and the Harbor task offers the same interface with the same observations, actions and limits.
+4. Set up one new machine for the whole original side, for example a cloud sandbox from a plain base image. Install the original there as its README says, and the agent as its docs say. Run the original's own run command with the new model there, then its own scoring command. Leave out a step that only served the old reply format (`SKILL.md`, Design).
+5. In the fork's README, say how to install the agent (as its docs say), and give these commands.
+6. If the original has no runner (only a scorer, or code on a data card), write a small runner from what is published. This runner writes the input file of the scorer.
+7. For 5 tasks, compare the text that the agent gets on the original side with `instruction.md`. The two texts must be equal.
 
-The fork then differs from the original in one layer. `added_agents` is `["None"]`, because the agent is a Harbor built-in.
+The fork then differs from the original by this one added model. `added_agents` is `["None"]`, because the agent is a Harbor built-in. Its shape (names in angle brackets are the original's or the agent's):
+
+```
+<new file>: class AgentModel(<the original's model or solver base class>)
+    <the method that the original's runner calls>(prompt, ...):
+        folder = a new empty temporary folder
+        run <the agent's command line> in folder, as a subprocess, with the prompt and the answer line,
+            the model endpoint and key, and the time limit
+        return the answer from folder, in the form that the runner's next step reads
+<the place where the original registers its models>: one more entry for AgentModel
+```
