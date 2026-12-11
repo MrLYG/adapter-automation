@@ -184,9 +184,9 @@ cd src/hle-autoadapter && uv run hle-autoadapter-metrics ../../jobs/<job> --beta
 Links:
 - Original benchmark: https://github.com/centerforaisafety/hle (code), https://huggingface.co/datasets/cais/hle (data)
 - Original-side fork: https://github.com/MrLYG/hle (branch `harbor-parity-v2-run4`)
-- Adapter pull request: ADAPTER_PR_URL
-- Dataset pull request: DATASET_PR_URL
-- Parity results: PARITY_PR_URL
+- Adapter pull request: https://github.com/harbor-index/adapter-automation/pull/41
+- Dataset pull request: https://github.com/harbor-framework/harbor-datasets/pull/359
+- Parity results: https://huggingface.co/datasets/kendx/parity-experiments/discussions/11
 
 ## Notes & Caveats
 
