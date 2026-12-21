@@ -222,9 +222,9 @@ done
 Links:
 - Original benchmark: https://github.com/ByteDance-Seed/WideSearch (data: https://huggingface.co/datasets/ByteDance-Seed/WideSearch)
 - Original-side fork: https://github.com/MrLYG/WideSearch/tree/harbor-parity
-- Adapter PR: ⟨ADAPTER_PR⟩
-- Dataset PR: ⟨DATASET_PR⟩
-- Parity results: ⟨PARITY_PR⟩
+- Adapter PR: https://github.com/harbor-index/adapter-automation/pull/43
+- Dataset PR: https://github.com/harbor-framework/harbor-datasets/pull/399
+- Parity results: https://huggingface.co/datasets/kendx/parity-experiments/discussions/12
 
 ## Notes & Caveats
 
